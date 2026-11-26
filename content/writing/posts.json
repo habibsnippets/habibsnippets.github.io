@@ -1,5 +1,15 @@
 [
   {
+    "slug": "reinforcement-learning-worklog-1",
+    "title": "Reinforcement Learning Worklog - 1",
+    "date": "26 Nov, 2026",
+    "dateISO": "2026-11-26",
+    "description": "Reinforcement learning (RL) is a machine learning method where an agent learns to make sequential decisions by interacting with an environment through trial and error, earning…",
+    "words": 2455,
+    "minutes": 12,
+    "draft": false
+  },
+  {
     "slug": "continual-learning",
     "title": "Continual Learning",
     "date": "22 Sep, 2026",
