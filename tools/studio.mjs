@@ -22,7 +22,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { readFile, writeFile, mkdir, unlink, access, rm } from "node:fs/promises";
 
-import { renderMarkdown, readingMinutes } from "./md.mjs";
+import { renderMarkdown, readingMinutes, stripFrontmatter } from "./md.mjs";
 import { page } from "./post-page.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -65,7 +65,7 @@ async function bodyPath(slug) {
 /* a one-line summary for search results / link previews */
 function autoDescription(markdown, max = 180) {
   const line =
-    markdown
+    stripFrontmatter(markdown)
       .replace(/```[\s\S]*?```/g, " ")
       .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
       .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")

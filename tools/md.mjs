@@ -147,6 +147,15 @@ function restoreMath(html, store) {
 
 /* --- entry point ------------------------------------------ */
 
+export function stripFrontmatter(markdown = "") {
+  const normalized = String(markdown).replace(/\r\n/g, "\n").replace(/^\uFEFF/, "");
+  const match = normalized.match(/^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n+|$)/);
+  if (match && /^[A-Za-z0-9_-]+\s*:/m.test(match[1])) {
+    return normalized.slice(match[0].length);
+  }
+  return normalized;
+}
+
 /**
  * @param {string} markdown
  * @param {{slug?: string}} [opts]  slug is only used to resolve bare image filenames
@@ -155,9 +164,10 @@ function restoreMath(html, store) {
 export function renderMarkdown(markdown, opts = {}) {
   const slug = opts.slug || "";
   const store = [];
+  const body = stripFrontmatter(markdown);
 
   /* Fenced blocks and inline code must not be scanned for $...$ */
-  const segments = String(markdown).replace(/\r\n/g, "\n").split(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)/g);
+  const segments = body.split(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)/g);
   const source = segments
     .map((seg, i) => (i % 2 === 1 ? seg : extractMath(seg, store)))
     .join("");
@@ -169,7 +179,7 @@ export function renderMarkdown(markdown, opts = {}) {
   html = restoreMath(html, store);
   html = wrapTables(html);
 
-  const words = String(markdown)
+  const words = body
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/\$\$[\s\S]*?\$\$/g, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
