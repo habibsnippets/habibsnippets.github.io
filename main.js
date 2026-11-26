@@ -1744,4 +1744,26 @@
   /* ── 7. Footer year ─────────────────────────────────────── */
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  /* ── 8. Code block copy buttons ─────────────────────────── */
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".code-copy") : null;
+    if (!btn) return;
+    var block = btn.closest(".code-block");
+    var code = block && block.querySelector("pre code");
+    if (!code) return;
+    var text = code.textContent || "";
+    var finish = function () {
+      btn.textContent = "Copied";
+      btn.classList.add("is-copied");
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () {
+        btn.textContent = "Copy";
+        btn.classList.remove("is-copied");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(finish, function () {});
+    }
+  });
 })();

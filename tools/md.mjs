@@ -17,6 +17,7 @@
 
 import { Marked } from "marked";
 import katex from "katex";
+import hljs from "highlight.js";
 
 export const escapeHtml = (s = "") =>
   String(s)
@@ -86,6 +87,38 @@ marked.use({
       /* a plain filename means "the image I dropped next to this post" */
       if (!/^(https?:|\/|data:|#)/i.test(src)) src = `${assetBase}${src.replace(/^\.\//, "")}`;
       return `<img src="${escapeHtml(src)}" alt="${alt}"${title} loading="lazy" decoding="async">`;
+    },
+
+    code(token) {
+      const rawLang = (token.lang || "").trim().split(/\s+/)[0].toLowerCase();
+      const LANG_LABELS = {
+        py: "python",
+        js: "javascript",
+        ts: "typescript",
+        sh: "bash",
+        shell: "bash",
+        zsh: "bash",
+        yml: "yaml",
+        cpp: "c++",
+        md: "markdown",
+      };
+      if (rawLang && hljs.getLanguage(rawLang)) {
+        const label = LANG_LABELS[rawLang] || rawLang;
+        const highlighted = hljs.highlight(token.text, {
+          language: rawLang,
+          ignoreIllegals: true,
+        }).value;
+        return (
+          `<div class="code-block" data-lang="${escapeHtml(label)}">` +
+          `<div class="code-bar">` +
+          `<span class="code-lang">${escapeHtml(label)}</span>` +
+          `<button class="code-copy" type="button" aria-label="Copy code">Copy</button>` +
+          `</div>` +
+          `<pre><code class="hljs language-${escapeHtml(rawLang)}">${highlighted}</code></pre>` +
+          `</div>\n`
+        );
+      }
+      return `<pre><code>${escapeHtml(token.text)}</code></pre>\n`;
     },
   },
 });

@@ -55,9 +55,10 @@ const TOPICS = [
     slug: "post-training",
     label: "Post-training & RL",
     keywords: {
-      rlhf: 5, ppo: 5, dpo: 4, "reward model": 4, preference: 4, alignment: 4,
+      "reinforcement learning": 5, rl: 4, grpo: 5, rlhf: 5, ppo: 5, dpo: 4,
+      "reward model": 4, reward: 2, preference: 4, alignment: 4,
       "post-training": 5, sft: 4, "fine-tun*": 4, refusal: 3, jailbreak: 3,
-      bradley: 4, clipping: 2, policy: 2, evals: 1,
+      bradley: 4, clipping: 2, policy: 2, reasoning: 2, evals: 1,
     },
   },
   {
@@ -224,16 +225,21 @@ function scoreTopics(note) {
     .slice(0, 2);
 }
 
-/* Anything the keyword table misses would float loose on the map.
-   Fail loudly so the table gets fixed instead of one orphan node. */
+/* If a new post doesn't hit the keyword threshold yet, attach it to its
+   closest topic (or Learning & Training) and warn instead of failing the
+   build — so publishing a new post from Writing Studio never breaks. */
+const fallbackTopic = topicTable.find((t) => t.slug === "training") || topicTable[0];
 const unmatched = [];
 for (const note of notes) {
   note.topics = scoreTopics(note);
-  if (!note.topics.length) unmatched.push(note.label);
+  if (!note.topics.length) {
+    note.topics = [{ topic: fallbackTopic, score: 0, hits: ["fallback"] }];
+    unmatched.push(note.label);
+  }
 }
 if (unmatched.length) {
-  throw new Error(
-    `no topic matched these notes — add a keyword above:\n  ${unmatched.join("\n  ")}`
+  console.warn(
+    `warning: no topic matched these notes (assigned to ${fallbackTopic.label}):\n  ${unmatched.join("\n  ")}`
   );
 }
 

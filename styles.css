@@ -64,6 +64,24 @@
   --viz-cursor: rgba(196, 181, 253, 0.55);
   --viz-cursor-label: rgba(196, 181, 253, 0.9);
 
+  /* Syntax highlighting (dark — cool obsidian, harmonised with site accents) */
+  --syn-bg: #0d0e14;
+  --syn-bar: rgba(255, 255, 255, 0.025);
+  --syn-border: rgba(255, 255, 255, 0.09);
+  --syn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --syn-fg: #e4e6f0;
+  --syn-comment: #6f748b;
+  --syn-keyword: #c4b5fd;
+  --syn-function: #7dd3fc;
+  --syn-string: #86efac;
+  --syn-number: #f5b971;
+  --syn-type: #fde68a;
+  --syn-attr: #f0abfc;
+  --syn-operator: #8f96b0;
+  --syn-meta: #fda4af;
+  --syn-addition: #6ee7b7;
+  --syn-deletion: #fda4af;
+
   --font: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
@@ -133,6 +151,24 @@
   --viz-label-bg: rgba(250, 244, 230, 0.85);
   --viz-cursor: rgba(109, 40, 217, 0.42);
   --viz-cursor-label: rgba(109, 40, 217, 0.85);
+
+  /* Syntax highlighting (warm paper — fountain-pen inks on vellum, zero neon) */
+  --syn-bg: #f3ecdd;
+  --syn-bar: rgba(72, 58, 34, 0.045);
+  --syn-border: rgba(72, 58, 34, 0.14);
+  --syn-shadow: inset 0 1px 0 rgba(255, 253, 247, 0.75);
+  --syn-fg: #262018;
+  --syn-comment: #857b6b;
+  --syn-keyword: #8c2d5e;
+  --syn-function: #1b5ea8;
+  --syn-string: #2b6e49;
+  --syn-number: #b35118;
+  --syn-type: #85520a;
+  --syn-attr: #5e3ea1;
+  --syn-operator: #706250;
+  --syn-meta: #9e4326;
+  --syn-addition: #23663f;
+  --syn-deletion: #b4232c;
 }
 
 *,
@@ -2048,14 +2084,26 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 }
 .prose pre {
   margin: 1.6em 0;
-  padding: 16px 18px;
-  background: var(--wash-soft);
-  border: 1px solid var(--line);
+  padding: 18px 20px;
+  background: var(--syn-bg);
+  border: 1px solid var(--syn-border);
   border-radius: 12px;
+  box-shadow: var(--syn-shadow);
   overflow-x: auto;
-  font-size: 12.5px;
-  line-height: 1.65;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.68;
+  color: var(--syn-fg);
+  tab-size: 4;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-hi) transparent;
+}
+.prose pre::-webkit-scrollbar { height: 7px; }
+.prose pre::-webkit-scrollbar-track { background: transparent; }
+.prose pre::-webkit-scrollbar-thumb {
+  background: var(--line-hi);
+  border-radius: 999px;
 }
 .prose pre code {
   padding: 0;
@@ -2063,8 +2111,181 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
   border: 0;
   border-radius: 0;
   font-size: inherit;
-  color: var(--fg-dim);
+  color: var(--syn-fg);
+  overflow-wrap: normal;
+  white-space: pre;
 }
+
+/* Framed code blocks with language label + copy button (markdown posts) */
+.prose .code-block {
+  margin: 1.75em 0;
+  background: var(--syn-bg);
+  border: 1px solid var(--syn-border);
+  border-radius: 12px;
+  box-shadow: var(--syn-shadow);
+  overflow: hidden;
+}
+.prose .code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px 7px 18px;
+  background: var(--syn-bar);
+  border-bottom: 1px solid var(--syn-border);
+}
+.prose .code-lang {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--fg-faint);
+  user-select: none;
+}
+.prose .code-copy {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--fg-faint);
+  cursor: pointer;
+  transition: color 0.16s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.prose .code-copy:hover {
+  color: var(--fg);
+  background: var(--wash);
+  border-color: var(--line);
+}
+.prose .code-copy.is-copied {
+  color: var(--syn-string);
+  border-color: var(--line);
+}
+.prose .code-block pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.prose .highlight {
+  margin: 1.6em 0;
+}
+.prose .highlight pre {
+  margin: 0;
+}
+
+/* Syntax tokens — highlight.js (.hljs-*) & legacy Pygments (.highlight .*) */
+.prose .hljs-comment,
+.prose .hljs-quote,
+.prose .highlight .c,
+.prose .highlight .c1,
+.prose .highlight .cm,
+.prose .highlight .cp,
+.prose .highlight .cs {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+
+.prose .hljs-keyword,
+.prose .hljs-selector-tag,
+.prose .hljs-doctag,
+.prose .hljs-template-tag,
+.prose .highlight .k,
+.prose .highlight .kn,
+.prose .highlight .kd,
+.prose .highlight .kp,
+.prose .highlight .kr,
+.prose .highlight .kt,
+.prose .highlight .ow {
+  color: var(--syn-keyword);
+  font-weight: 500;
+}
+
+.prose .hljs-title,
+.prose .hljs-title.function_,
+.prose .hljs-section,
+.prose .highlight .nf,
+.prose .highlight .fm {
+  color: var(--syn-function);
+}
+
+.prose .hljs-title.class_,
+.prose .hljs-type,
+.prose .hljs-built_in,
+.prose .hljs-class .hljs-title,
+.prose .highlight .nc,
+.prose .highlight .nn,
+.prose .highlight .nb,
+.prose .highlight .bp,
+.prose .highlight .ne {
+  color: var(--syn-type);
+}
+
+.prose .hljs-string,
+.prose .hljs-regexp,
+.prose .hljs-template-variable,
+.prose .highlight .s,
+.prose .highlight .s1,
+.prose .highlight .s2,
+.prose .highlight .sb,
+.prose .highlight .sc,
+.prose .highlight .sd,
+.prose .highlight .se,
+.prose .highlight .sh,
+.prose .highlight .sx,
+.prose .highlight .sr,
+.prose .highlight .ss,
+.prose .highlight .sa {
+  color: var(--syn-string);
+}
+
+.prose .hljs-number,
+.prose .hljs-literal,
+.prose .hljs-symbol,
+.prose .hljs-bullet,
+.prose .highlight .m,
+.prose .highlight .mi,
+.prose .highlight .mf,
+.prose .highlight .mh,
+.prose .highlight .mo,
+.prose .highlight .mb,
+.prose .highlight .il,
+.prose .highlight .kc {
+  color: var(--syn-number);
+}
+
+.prose .hljs-attr,
+.prose .hljs-attribute,
+.prose .hljs-property,
+.prose .hljs-subst,
+.prose .hljs-variable.constant_,
+.prose .hljs-params,
+.prose .highlight .na,
+.prose .highlight .si,
+.prose .highlight .nd {
+  color: var(--syn-attr);
+}
+
+.prose .hljs-meta,
+.prose .hljs-meta .hljs-keyword,
+.prose .hljs-tag,
+.prose .hljs-name {
+  color: var(--syn-meta);
+}
+
+.prose .hljs-operator,
+.prose .hljs-punctuation,
+.prose .highlight .o,
+.prose .highlight .p {
+  color: var(--syn-operator);
+}
+
+.prose .hljs-addition { color: var(--syn-addition); }
+.prose .hljs-deletion { color: var(--syn-deletion); }
+.prose .hljs-emphasis { font-style: italic; }
+.prose .hljs-strong { font-weight: 600; }
 
 /* Wide tables scroll rather than push the page sideways. */
 .table-wrap {

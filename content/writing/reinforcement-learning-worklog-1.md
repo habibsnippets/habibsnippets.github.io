@@ -3,8 +3,6 @@ title: Reinforcement Learning Worklog - 1
 date: 2026-11-26
 description: "Reinforcement learning (RL) is a machine learning method where an agent learns to make sequential decisions by interacting with an environment through trial and error, earning…"
 ---
-# Reinforcement Learning Worklog - 1
-
 ## What is RL
 
 > Reinforcement learning (RL) is a machine learning method where an agent learns to make sequential decisions by interacting with an environment through trial and error, earning rewards or penalties to maximize total long-term reward
@@ -18,7 +16,7 @@ If you google about it (yeah same old googling about stuff and learning from it)
 - Action - choosing and outputting the next token
 - Reward - a numerical value given to the generated response based on helpfulness, accuracy, or safety
 
-Ok now let's first understand it using the below diagram
+![image](/assets/writing-studio/reinforcement-learning-worklog-1/image-2.png)
 
 
 Since we have the gist of the topic, let's dive into a small puzzle (ik this came out of nowhere, but trust me, this is the best way to learn about RL).
