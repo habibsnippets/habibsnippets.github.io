@@ -5,7 +5,7 @@
     "date": "27 Nov, 2026",
     "dateISO": "2026-11-27",
     "description": "Well in the previous worklog we saw how was our Qwen 1.5B parameter LM performing on the puzzle task that we generated. It scored ~10% on pass@1 and ~38% on pass@8. Before we…",
-    "words": 2041,
+    "words": 2040,
     "minutes": 10,
     "draft": false
   },

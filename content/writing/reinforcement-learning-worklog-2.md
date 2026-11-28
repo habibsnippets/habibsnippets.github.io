@@ -152,7 +152,7 @@ The results after SFT on evaluating on 50 test puzzles
 
 ### Going in a bit of detail to understand what happened during SFT (Neon'ed this thing):
 
-1. ** The Cross-Entropy Trap**
+1. **The Cross-Entropy Trap**
 
 SFT trains the model with CE loss: given the prompt and the tokens that have been generated so far, predict the next exact token of the reference answer. CE never checks if the difference or summation between 2 numbers is actually the number that is the output.
 
