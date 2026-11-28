@@ -7,7 +7,7 @@
     "description": "Well in the previous worklog we saw how was our Qwen 1.5B parameter LM performing on the puzzle task that we generated. It scored ~10% on pass@1 and ~38% on pass@8. Before we…",
     "words": 2041,
     "minutes": 10,
-    "draft": true
+    "draft": false
   },
   {
     "slug": "reinforcement-learning-worklog-1",
