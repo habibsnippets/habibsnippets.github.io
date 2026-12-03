@@ -121,23 +121,25 @@
   --panel: #fbf2e1;
   --panel-hi: #fff8ea;
 
-  --line: rgba(66, 41, 24, 0.16);
-  --line-hi: rgba(66, 41, 24, 0.34);
+  --line: rgba(66, 41, 24, 0.2);
+  --line-hi: rgba(66, 41, 24, 0.4);
 
-  --fg: #221810;
-  --fg-dim: #5f4a36;
-  --fg-faint: #75604a;
+  /* Inks run darker than the paper so copy stays legible over the
+     sf2 page artwork showing through at 0.33 opacity. */
+  --fg: #180f09;
+  --fg-dim: #3d2b1b;
+  --fg-faint: #4f3c28;
 
-  --sky: #b2401a;
-  --violet: #8c4256;
-  --teal: #2f6b52;
-  --amber: #8a5d14;
+  --sky: #9e3314;
+  --violet: #7a3145;
+  --teal: #255a43;
+  --amber: #744a0c;
 
-  --rose: #a8341f;
+  --rose: #942a14;
 
-  --grad: linear-gradient(100deg, #b2401a 0%, #8f4a2a 52%, #8f6116 100%);
-  --grad-a: linear-gradient(100deg, #a83d14, #7b3f2c);
-  --grad-b: linear-gradient(100deg, #8c4256, #8f6116);
+  --grad: linear-gradient(100deg, #9e3314 0%, #7d3d1f 52%, #744a0c 100%);
+  --grad-a: linear-gradient(100deg, #942a14, #68331f);
+  --grad-b: linear-gradient(100deg, #7a3145, #744a0c);
 
   --invert-bg: #221810;
   --invert-bg-hover: #000000;
