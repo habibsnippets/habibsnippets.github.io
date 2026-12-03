@@ -84,6 +84,174 @@
     });
   })();
 
+  /* ── 1b. Ambient music ─────────────────────────────────── */
+  (function music() {
+    var SRC = "/assets/audio/bg-music.mp3";
+    var TARGET_VOL = 0.28;
+    var KEY_ON = "music";
+    var KEY_TIME = "musicTime";
+
+    var audio = null;
+    var playing = false;
+    var fadeTimer = null;
+    var lastSaved = 0;
+    var awaitingGesture = false;
+
+    function getBtn() { return document.getElementById("musicToggle"); }
+
+    function render(isPlaying) {
+      var btn = getBtn();
+      if (!btn) return;
+      btn.classList.toggle("is-playing", isPlaying);
+      btn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+      var label = isPlaying ? "Mute background music" : "Play background music";
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    }
+
+    function ensureAudio() {
+      if (audio) return audio;
+      audio = new Audio(SRC);
+      audio.loop = true;
+      audio.preload = "auto";
+      audio.volume = 0;
+
+      /* Restore timestamp across page navigations (home <-> writing). */
+      var saved = 0;
+      try { saved = parseFloat(sessionStorage.getItem(KEY_TIME) || "0"); } catch (e) {}
+      if (saved > 0 && isFinite(saved)) {
+        var seek = function () {
+          try {
+            if (audio.duration && saved < audio.duration) audio.currentTime = saved;
+          } catch (e) {}
+        };
+        if (audio.readyState >= 1) seek();
+        else audio.addEventListener("loadedmetadata", seek, { once: true });
+      }
+
+      audio.addEventListener("timeupdate", function () {
+        if (!playing || !audio) return;
+        var now = Date.now();
+        if (now - lastSaved > 1800) {
+          lastSaved = now;
+          try { sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0)); } catch (e) {}
+        }
+      });
+
+      audio.addEventListener("pause", function () {
+        if (playing) {
+          playing = false;
+          render(false);
+        }
+      });
+
+      return audio;
+    }
+
+    function fadeVolume(target, ms, done) {
+      clearInterval(fadeTimer);
+      if (!audio) { if (done) done(); return; }
+      var steps = 14;
+      var start = audio.volume;
+      var i = 0;
+      fadeTimer = setInterval(function () {
+        i++;
+        var v = start + (target - start) * (i / steps);
+        audio.volume = Math.max(0, Math.min(1, v));
+        if (i >= steps) {
+          clearInterval(fadeTimer);
+          if (done) done();
+        }
+      }, Math.max(15, Math.round(ms / steps)));
+    }
+
+    function saveTime() {
+      if (!audio) return;
+      try { sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0)); } catch (e) {}
+    }
+
+    function detachGesture() {
+      if (!awaitingGesture) return;
+      awaitingGesture = false;
+      document.removeEventListener("pointerdown", onFirstGesture, true);
+      document.removeEventListener("keydown", onFirstGesture, true);
+    }
+
+    function onFirstGesture(e) {
+      detachGesture();
+      /* If the user clicked the music toggle itself, let the toggle handler decide. */
+      if (e && e.target && e.target.closest && e.target.closest("#musicToggle")) return;
+      var want = false;
+      try { want = localStorage.getItem(KEY_ON) === "on"; } catch (err) {}
+      if (want && !playing) start(false);
+    }
+
+    function start(persist) {
+      var a = ensureAudio();
+      if (persist) {
+        try { localStorage.setItem(KEY_ON, "on"); } catch (e) {}
+      }
+      var p;
+      try { p = a.play(); } catch (e) { p = null; }
+      if (p && typeof p.then === "function") {
+        p.then(function () {
+          detachGesture();
+          playing = true;
+          render(true);
+          fadeVolume(TARGET_VOL, 450);
+        }).catch(function () {
+          /* Autoplay blocked on fresh navigation; resume on first interaction. */
+          playing = false;
+          render(false);
+          if (!awaitingGesture) {
+            awaitingGesture = true;
+            document.addEventListener("pointerdown", onFirstGesture, true);
+            document.addEventListener("keydown", onFirstGesture, true);
+          }
+        });
+      } else {
+        playing = true;
+        render(true);
+        fadeVolume(TARGET_VOL, 450);
+      }
+    }
+
+    function stop(persist) {
+      detachGesture();
+      if (persist) {
+        try { localStorage.setItem(KEY_ON, "off"); } catch (e) {}
+      }
+      playing = false;
+      render(false);
+      if (!audio) return;
+      saveTime();
+      fadeVolume(0, 220, function () {
+        if (!playing && audio) audio.pause();
+      });
+    }
+
+    /* Persist playback position across page transitions. */
+    window.addEventListener("pagehide", saveTime);
+    window.addEventListener("beforeunload", saveTime);
+
+    /* Delegated click handler matching themeToggle. */
+    document.addEventListener("click", function (e) {
+      var trigger = e.target && e.target.closest ? e.target.closest("#musicToggle") : null;
+      if (!trigger) return;
+      if (playing) stop(true);
+      else start(true);
+    });
+
+    /* Resume automatically if the user had music on before navigating. */
+    var stored = null;
+    try { stored = localStorage.getItem(KEY_ON); } catch (e) {}
+    if (stored === "on") {
+      start(false);
+    } else {
+      render(false);
+    }
+  })();
+
   /* ── 2. Hero canvas ─────────────────────────────────────── */
   (function heroCanvas() {
     var canvas = document.getElementById("viz");
