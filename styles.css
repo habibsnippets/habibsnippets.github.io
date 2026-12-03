@@ -125,7 +125,7 @@
   --line-hi: rgba(66, 41, 24, 0.4);
 
   /* Inks run darker than the paper so copy stays legible over the
-     sf2 page artwork showing through at 0.33 opacity. */
+     page artwork showing through at 0.33 opacity. */
   --fg: #180f09;
   --fg-dim: #3d2b1b;
   --fg-faint: #4f3c28;
@@ -220,14 +220,14 @@ body {
   overflow-x: clip;
 }
 
-/* Page artwork (sf2) — the whole page sits on it, dimmed to a whisper so
+/* Page artwork — the whole page sits on it, dimmed to a whisper so
    body copy and cards keep their contrast in both themes. */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -2;
-  background: url("assets/sf2.jpg") center / cover no-repeat;
+  background: url("assets/page-art.jpg") center / cover no-repeat;
   opacity: var(--page-art-opacity);
   pointer-events: none;
 }
