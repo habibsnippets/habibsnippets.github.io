@@ -1,5 +1,15 @@
 [
   {
+    "slug": "2-planning-by-dp",
+    "title": "2. Planning by DP",
+    "date": "01 Dec, 2026",
+    "dateISO": "2026-12-01",
+    "description": "DP in MDPs: From Zero to Policy Iteration",
+    "words": 1716,
+    "minutes": 8,
+    "draft": false
+  },
+  {
     "slug": "reinforcement-learning-worklog-2",
     "title": "Reinforcement Learning worklog - 2",
     "date": "27 Nov, 2026",
