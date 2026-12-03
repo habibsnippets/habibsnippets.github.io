@@ -64,6 +64,7 @@
 
   --grain-opacity: 0.055;
   --viz-opacity: 0.85;
+  --page-art-opacity: 0.33;
 
   --body-wash:
     radial-gradient(1000px 620px at 76% -10%, rgba(255, 108, 48, 0.13), transparent 62%),
@@ -157,6 +158,7 @@
 
   --grain-opacity: 0.04;
   --viz-opacity: 0.55;
+  --page-art-opacity: 0.33;
 
   --body-wash:
     radial-gradient(900px 540px at 80% -10%, rgba(214, 130, 52, 0.22), transparent 62%),
@@ -214,6 +216,18 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+
+/* Page artwork (sf2) — the whole page sits on it, dimmed to a whisper so
+   body copy and cards keep their contrast in both themes. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url("assets/sf2.jpg") center / cover no-repeat;
+  opacity: var(--page-art-opacity);
+  pointer-events: none;
 }
 
 /* Ambient background wash */
@@ -333,17 +347,21 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 }
 .brand-dot { color: var(--sky); }
 
+/* The avatar: ink-on-white drawing, cropped to a coin next to the name. */
 .brand-logo {
   display: block;
   width: 28px;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.45));
+  height: 28px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line-hi);
+  filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.28));
   transition: transform 0.25s var(--ease), filter 0.25s var(--ease);
 }
 .brand:hover .brand-logo {
   transform: scale(1.12);
-  filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.75));
+  filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.6));
 }
 
 .nav-links {

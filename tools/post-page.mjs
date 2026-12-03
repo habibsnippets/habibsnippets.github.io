@@ -22,7 +22,7 @@ export const KATEX_CSS = `https://cdn.jsdelivr.net/npm/katex@${KATEX_V}/dist/kat
 const NAV = `<header class="nav" id="nav">
   <div class="nav-inner">
     <a class="brand" href="/" aria-label="Home">
-      <img class="brand-logo" src="/assets/brand-logo.png" alt="Logo" width="28" height="16">
+      <img class="brand-logo" src="/assets/avatar.png" alt="Habeeb" width="28" height="28">
       Habeeb
     </a>
 
@@ -85,7 +85,7 @@ export function page(post, body, prev, next, opts = {}) {
     ? firstImage.startsWith("http")
       ? firstImage
       : SITE + firstImage
-    : `${SITE}/assets/brand-logo.png`;
+    : `${SITE}/assets/avatar.png`;
 
   const title = `<title>${esc(post.title)} — Habeeb</title>`;
   const description = preview ? "" : `\n<meta name="description" content="${esc(post.description)}">`;
@@ -147,9 +147,8 @@ ${title}${description}
 ${themeBlock}
 ${seo}
 
-<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon.png">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="apple-touch-icon" href="/assets/brand-logo.png">
+<link rel="icon" type="image/png" sizes="any" href="/assets/avatar.png">
+<link rel="apple-touch-icon" href="/assets/avatar.png">
 
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
