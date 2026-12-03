@@ -2,85 +2,87 @@
    Habeeb — portfolio
    Two themes, one type system. No frameworks.
    Typography: Satoshi (sans) + JetBrains Mono (mono)
-   Dark: near-black + cool accents.
-   Light: warm paper (Archie-ish) + same accents, deepened.
+   Dark: charcoal hull + ember sun, sage haze.
+   Light: desert paper + rust and ochre inks.
    ============================================================ */
 
 :root {
   color-scheme: dark;
 
-  --bg: #08080a;
-  --bg-soft: #0b0b0f;
-  --panel: #0e0e13;
-  --panel-hi: #121218;
+  --bg: #0c0b0a;
+  --bg-soft: #12100e;
+  --panel: #15120f;
+  --panel-hi: #1c1713;
 
-  --line: rgba(255, 255, 255, 0.075);
-  --line-hi: rgba(255, 255, 255, 0.16);
+  --line: rgba(242, 222, 190, 0.1);
+  --line-hi: rgba(242, 222, 190, 0.22);
 
-  --fg: #f3f3f6;
-  --fg-dim: #a3a3b2;
-  --fg-faint: #6d6d7c;
+  --fg: #f2e6d2;
+  --fg-dim: #bdaa92;
+  --fg-faint: #93816c;
 
-  --sky: #7dd3fc;
-  --violet: #c4b5fd;
-  --teal: #5eead4;
-  --amber: #fcd34d;
+  --sky: #ff8a4f;
+  --violet: #d29aa6;
+  --teal: #8fc0a4;
+  --amber: #e8bb72;
 
-  --grad: linear-gradient(100deg, var(--sky) 0%, var(--violet) 52%, #f0abfc 100%);
-  --grad-a: linear-gradient(100deg, #7dd3fc, #a5b4fc);
-  --grad-b: linear-gradient(100deg, #c4b5fd, #f0abfc);
+  --rose: #e8704f;
 
-  --invert-bg: #f4f4f7;
-  --invert-bg-hover: #ffffff;
-  --invert-fg: #08080a;
+  --grad: linear-gradient(100deg, #ff8a4f 0%, #e4552c 52%, #e8bb72 100%);
+  --grad-a: linear-gradient(100deg, #ffa06a, #d94a26);
+  --grad-b: linear-gradient(100deg, #e8bb72, #d29aa6);
 
-  --wash: rgba(255, 255, 255, 0.03);
-  --wash-soft: rgba(255, 255, 255, 0.022);
-  --wash-hover: rgba(255, 255, 255, 0.06);
-  --card-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.032), rgba(255, 255, 255, 0.008));
-  --spot: rgba(125, 211, 252, 0.12);
-  --spot-soft: rgba(125, 211, 252, 0.07);
+  --invert-bg: #f2e6d2;
+  --invert-bg-hover: #fff8ec;
+  --invert-fg: #14100d;
+
+  --wash: rgba(242, 222, 190, 0.04);
+  --wash-soft: rgba(242, 222, 190, 0.026);
+  --wash-hover: rgba(242, 222, 190, 0.07);
+  --card-grad: linear-gradient(180deg, rgba(242, 222, 190, 0.045), rgba(242, 222, 190, 0.008));
+  --spot: rgba(255, 122, 61, 0.15);
+  --spot-soft: rgba(255, 122, 61, 0.08);
   --card-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
 
-  --nav-bg: rgba(8, 8, 10, 0.72);
-  --fade-radial: rgba(8, 8, 10, 0.86);
-  --fade-top: rgba(8, 8, 10, 0.55);
-  --fade-mid: rgba(8, 8, 10, 0.1);
+  --nav-bg: rgba(12, 11, 10, 0.74);
+  --fade-radial: rgba(12, 11, 10, 0.86);
+  --fade-top: rgba(12, 11, 10, 0.55);
+  --fade-mid: rgba(12, 11, 10, 0.1);
 
-  --grain-opacity: 0.035;
+  --grain-opacity: 0.055;
   --viz-opacity: 0.85;
 
   --body-wash:
-    radial-gradient(900px 520px at 12% -8%, rgba(56, 130, 246, 0.11), transparent 62%),
-    radial-gradient(760px 480px at 88% 4%, rgba(139, 92, 246, 0.1), transparent 60%),
-    radial-gradient(900px 700px at 50% 108%, rgba(45, 212, 191, 0.05), transparent 62%);
+    radial-gradient(1000px 620px at 76% -10%, rgba(255, 108, 48, 0.13), transparent 62%),
+    radial-gradient(800px 520px at 8% 2%, rgba(160, 58, 36, 0.12), transparent 60%),
+    radial-gradient(1000px 760px at 50% 112%, rgba(110, 150, 126, 0.07), transparent 64%);
 
-  --viz-dot: rgba(180, 214, 255, 0.42);
-  --viz-line: 148, 197, 255;
-  --viz-box: rgba(125, 211, 252, 0.3);
-  --viz-box-strong: rgba(125, 211, 252, 0.85);
-  --viz-label: rgba(125, 211, 252, 0.82);
-  --viz-label-bg: rgba(8, 8, 10, 0.72);
-  --viz-cursor: rgba(196, 181, 253, 0.55);
-  --viz-cursor-label: rgba(196, 181, 253, 0.9);
+  --viz-dot: rgba(242, 220, 190, 0.4);
+  --viz-line: 240, 190, 150;
+  --viz-box: rgba(255, 138, 79, 0.28);
+  --viz-box-strong: rgba(255, 138, 79, 0.9);
+  --viz-label: rgba(255, 178, 124, 0.95);
+  --viz-label-bg: rgba(12, 11, 10, 0.78);
+  --viz-cursor: rgba(226, 183, 146, 0.55);
+  --viz-cursor-label: rgba(238, 210, 164, 0.95);
 
-  /* Syntax highlighting (dark — cool obsidian, harmonised with site accents) */
-  --syn-bg: #0d0e14;
-  --syn-bar: rgba(255, 255, 255, 0.025);
-  --syn-border: rgba(255, 255, 255, 0.09);
-  --syn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --syn-fg: #e4e6f0;
-  --syn-comment: #6f748b;
-  --syn-keyword: #c4b5fd;
-  --syn-function: #7dd3fc;
-  --syn-string: #86efac;
-  --syn-number: #f5b971;
-  --syn-type: #fde68a;
-  --syn-attr: #f0abfc;
-  --syn-operator: #8f96b0;
-  --syn-meta: #fda4af;
-  --syn-addition: #6ee7b7;
-  --syn-deletion: #fda4af;
+  /* Syntax highlighting (dark — ember on charcoal, harmonised with site accents) */
+  --syn-bg: #100d0b;
+  --syn-bar: rgba(242, 222, 190, 0.03);
+  --syn-border: rgba(242, 222, 190, 0.1);
+  --syn-shadow: inset 0 1px 0 rgba(242, 222, 190, 0.045);
+  --syn-fg: #eadcc7;
+  --syn-comment: #7e6e5b;
+  --syn-keyword: #e8906a;
+  --syn-function: #f0c084;
+  --syn-string: #a8c6a0;
+  --syn-number: #d9a06a;
+  --syn-type: #e8c98f;
+  --syn-attr: #d6a3a6;
+  --syn-operator: #a4957f;
+  --syn-meta: #dc8f6a;
+  --syn-addition: #95b894;
+  --syn-deletion: #d97a63;
 
   --font: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -92,83 +94,87 @@
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
-/* Warm paper — the default. `data-theme="dark"` is the opt-in override.
-   Same fonts, same structure; warmer neutrals, deepened accents. */
+/* Desert paper — the default. `data-theme="dark"` is the opt-in override.
+   Same fonts, same structure. The four accent slots keep their role names
+   (sky / violet / teal / amber) but now carry the poster palette:
+   vermilion, wine, sage and ochre. */
 :root:not([data-theme="dark"]) {
   color-scheme: light;
 
-  --bg: #faf4e6;
-  --bg-soft: #f4ecdb;
-  --panel: #fffbf1;
-  --panel-hi: #fffdf7;
+  --bg: #f4e9d6;
+  --bg-soft: #ecdfc7;
+  --panel: #fbf2e1;
+  --panel-hi: #fff8ea;
 
-  --line: rgba(72, 58, 34, 0.13);
-  --line-hi: rgba(72, 58, 34, 0.3);
+  --line: rgba(66, 41, 24, 0.16);
+  --line-hi: rgba(66, 41, 24, 0.34);
 
-  --fg: #221d15;
-  --fg-dim: #5d5344;
-  --fg-faint: #6f6653;
+  --fg: #221810;
+  --fg-dim: #5f4a36;
+  --fg-faint: #75604a;
 
-  --sky: #0b62c4;
-  --violet: #6d28d9;
-  --teal: #0f766e;
-  --amber: #8f5508;
+  --sky: #b2401a;
+  --violet: #8c4256;
+  --teal: #2f6b52;
+  --amber: #8a5d14;
 
-  --grad: linear-gradient(100deg, #0b62c4 0%, #6d28d9 55%, #b45309 100%);
-  --grad-a: linear-gradient(100deg, #0a58b3, #4338ca);
-  --grad-b: linear-gradient(100deg, #6d28d9, #b45309);
+  --rose: #a8341f;
 
-  --invert-bg: #221d15;
+  --grad: linear-gradient(100deg, #b2401a 0%, #8f4a2a 52%, #8f6116 100%);
+  --grad-a: linear-gradient(100deg, #a83d14, #7b3f2c);
+  --grad-b: linear-gradient(100deg, #8c4256, #8f6116);
+
+  --invert-bg: #221810;
   --invert-bg-hover: #000000;
-  --invert-fg: #faf4e6;
+  --invert-fg: #f4e9d6;
 
-  --wash: rgba(72, 58, 34, 0.04);
-  --wash-soft: rgba(72, 58, 34, 0.03);
-  --wash-hover: rgba(72, 58, 34, 0.08);
-  --card-grad: linear-gradient(180deg, #fffdf7, #fdf8ec);
-  --spot: rgba(11, 98, 196, 0.07);
-  --spot-soft: rgba(11, 98, 196, 0.05);
-  --card-shadow: 0 1px 2px rgba(94, 74, 38, 0.05), 0 16px 32px -24px rgba(94, 74, 38, 0.3);
+  --wash: rgba(66, 41, 24, 0.05);
+  --wash-soft: rgba(66, 41, 24, 0.035);
+  --wash-hover: rgba(66, 41, 24, 0.09);
+  --card-grad: linear-gradient(180deg, #fff8ea, #fbf0dd);
+  --spot: rgba(178, 64, 26, 0.08);
+  --spot-soft: rgba(178, 64, 26, 0.055);
+  --card-shadow: 0 1px 2px rgba(88, 56, 30, 0.06), 0 16px 32px -24px rgba(88, 56, 30, 0.34);
 
-  --nav-bg: rgba(250, 244, 230, 0.82);
-  --fade-radial: rgba(250, 244, 230, 0.88);
-  --fade-top: rgba(250, 244, 230, 0.62);
-  --fade-mid: rgba(250, 244, 230, 0.12);
+  --nav-bg: rgba(244, 233, 214, 0.84);
+  --fade-radial: rgba(244, 233, 214, 0.88);
+  --fade-top: rgba(244, 233, 214, 0.62);
+  --fade-mid: rgba(244, 233, 214, 0.12);
 
-  --grain-opacity: 0.022;
+  --grain-opacity: 0.04;
   --viz-opacity: 0.55;
 
   --body-wash:
-    radial-gradient(900px 520px at 12% -8%, rgba(202, 148, 44, 0.12), transparent 62%),
-    radial-gradient(760px 480px at 88% 4%, rgba(124, 88, 158, 0.07), transparent 60%),
-    radial-gradient(900px 700px at 50% 108%, rgba(90, 140, 120, 0.06), transparent 62%);
+    radial-gradient(900px 540px at 80% -10%, rgba(214, 130, 52, 0.22), transparent 62%),
+    radial-gradient(760px 480px at 6% 2%, rgba(170, 84, 44, 0.13), transparent 60%),
+    radial-gradient(900px 700px at 50% 108%, rgba(96, 122, 96, 0.1), transparent 62%);
 
-  --viz-dot: rgba(46, 84, 140, 0.34);
-  --viz-line: 58, 96, 160;
-  --viz-box: rgba(11, 98, 196, 0.26);
-  --viz-box-strong: rgba(11, 98, 196, 0.7);
-  --viz-label: rgba(11, 98, 196, 0.9);
-  --viz-label-bg: rgba(250, 244, 230, 0.85);
-  --viz-cursor: rgba(109, 40, 217, 0.42);
-  --viz-cursor-label: rgba(109, 40, 217, 0.85);
+  --viz-dot: rgba(90, 62, 40, 0.32);
+  --viz-line: 130, 74, 46;
+  --viz-box: rgba(178, 64, 26, 0.26);
+  --viz-box-strong: rgba(178, 64, 26, 0.75);
+  --viz-label: rgba(146, 52, 18, 0.95);
+  --viz-label-bg: rgba(244, 233, 214, 0.86);
+  --viz-cursor: rgba(110, 62, 76, 0.45);
+  --viz-cursor-label: rgba(110, 62, 76, 0.88);
 
-  /* Syntax highlighting (warm paper — fountain-pen inks on vellum, zero neon) */
-  --syn-bg: #f3ecdd;
-  --syn-bar: rgba(72, 58, 34, 0.045);
-  --syn-border: rgba(72, 58, 34, 0.14);
-  --syn-shadow: inset 0 1px 0 rgba(255, 253, 247, 0.75);
-  --syn-fg: #262018;
-  --syn-comment: #857b6b;
-  --syn-keyword: #8c2d5e;
-  --syn-function: #1b5ea8;
-  --syn-string: #2b6e49;
-  --syn-number: #b35118;
-  --syn-type: #85520a;
-  --syn-attr: #5e3ea1;
-  --syn-operator: #706250;
-  --syn-meta: #9e4326;
-  --syn-addition: #23663f;
-  --syn-deletion: #b4232c;
+  /* Syntax highlighting (desert paper — iron-gall and rust inks, zero neon) */
+  --syn-bg: #efe2cb;
+  --syn-bar: rgba(66, 41, 24, 0.05);
+  --syn-border: rgba(66, 41, 24, 0.17);
+  --syn-shadow: inset 0 1px 0 rgba(255, 248, 234, 0.75);
+  --syn-fg: #2a1f16;
+  --syn-comment: #8a7863;
+  --syn-keyword: #9c3a1f;
+  --syn-function: #8a5a12;
+  --syn-string: #3f6b4b;
+  --syn-number: #a4521a;
+  --syn-type: #7a4c12;
+  --syn-attr: #7b3f52;
+  --syn-operator: #6f5a45;
+  --syn-meta: #a1462a;
+  --syn-addition: #3f6b4b;
+  --syn-deletion: #a52f2a;
 }
 
 *,
@@ -216,8 +222,8 @@ body::before {
 }
 
 ::selection {
-  background: rgba(125, 211, 252, 0.28);
-  color: #fff;
+  background: color-mix(in srgb, var(--sky) 32%, transparent);
+  color: var(--fg);
 }
 
 img, svg { display: block; max-width: 100%; }
@@ -538,14 +544,14 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
   height: 6px;
   border-radius: 50%;
   background: var(--teal);
-  box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.5);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--teal) 50%, transparent);
   animation: pulse 2.6s infinite;
   flex: none;
 }
 @keyframes pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.45); }
-  65%  { box-shadow: 0 0 0 9px rgba(94, 234, 212, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0); }
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--teal) 45%, transparent); }
+  65%  { box-shadow: 0 0 0 9px color-mix(in srgb, var(--teal) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--teal) 0%, transparent); }
 }
 
 .hero h1 {
@@ -677,7 +683,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 }
 .h1-eye-svg {
   color: var(--sky);
-  filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.5));
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--sky) 50%, transparent));
   animation: eyeBlink 2.6s infinite ease-in-out;
   transform-origin: center;
 }
@@ -686,103 +692,17 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 @keyframes brainPulse {
   0%, 100% {
     transform: scale(1);
-    filter: drop-shadow(0 0 5px rgba(196, 181, 253, 0.4));
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--violet) 40%, transparent));
   }
   50% {
     transform: scale(1.1);
-    filter: drop-shadow(0 0 12px rgba(196, 181, 253, 0.8));
+    filter: drop-shadow(0 0 12px color-mix(in srgb, var(--violet) 80%, transparent));
   }
 }
 .h1-brain-svg {
   color: var(--violet);
   animation: brainPulse 2s infinite ease-in-out;
   transform-origin: center;
-}
-
-.intro-wrap {
-  display: flex;
-  align-items: flex-start;
-  gap: 26px;
-  max-width: 72ch;
-  margin-bottom: 34px;
-}
-
-.intro-avatar {
-  position: relative;
-  flex: none;
-  width: 96px;
-  height: 96px;
-  border-radius: 18px;
-  margin-top: 4px;
-}
-.intro-avatar-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1.5px solid var(--line-hi);
-  background: var(--panel);
-  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.35);
-  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
-}
-.intro-avatar img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s var(--ease);
-}
-.intro-avatar:hover .intro-avatar-inner {
-  transform: translateY(-2px);
-  border-color: var(--sky);
-}
-.intro-avatar:hover img {
-  transform: scale(1.06);
-}
-.intro-avatar .avatar-tag {
-  position: absolute;
-  top: -10px;
-  right: -8px;
-  font-family: var(--mono);
-  font-size: 9px;
-  font-weight: 500;
-  padding: 2px 6px;
-  background: var(--bg);
-  border: 1px solid var(--sky);
-  color: var(--sky);
-  border-radius: 4px;
-  white-space: nowrap;
-  letter-spacing: 0.04em;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  z-index: 2;
-}
-.intro-avatar-corners {
-  position: absolute;
-  inset: -3px;
-  pointer-events: none;
-  z-index: 1;
-}
-.intro-avatar-corners::before,
-.intro-avatar-corners::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border: 1.5px solid var(--sky);
-}
-.intro-avatar-corners::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
-.intro-avatar-corners::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
-
-.intro-wrap .lede {
-  margin-bottom: 0;
-  max-width: 58ch;
-}
-
-@media (max-width: 640px) {
-  .intro-wrap {
-    flex-direction: column;
-    gap: 18px;
-  }
 }
 
 .lede {
@@ -1120,7 +1040,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(125, 211, 252, 0.05);
+  background: color-mix(in srgb, var(--sky) 6%, transparent);
 }
 .cv-obj-svg {
   width: 90%;
@@ -1184,7 +1104,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
   width: 78px;
   height: 46px;
   border-color: var(--teal);
-  background: rgba(94, 234, 212, 0.06);
+  background: color-mix(in srgb, var(--teal) 7%, transparent);
   color: var(--teal);
   animation: boxJitter2 3.5s infinite ease-in-out;
 }
@@ -1198,7 +1118,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
   width: 42px;
   height: 40px;
   border-color: var(--amber);
-  background: rgba(252, 211, 77, 0.06);
+  background: color-mix(in srgb, var(--amber) 8%, transparent);
   color: var(--amber);
   animation: boxJitter3 2.8s infinite ease-in-out;
 }
@@ -1319,14 +1239,14 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
   font-weight: 500;
 }
 .post-pair.chosen {
-  background: rgba(94, 234, 212, 0.1);
+  background: color-mix(in srgb, var(--teal) 12%, transparent);
   border: 1px solid var(--teal);
   color: var(--teal);
 }
 .post-pair.rejected {
-  background: rgba(244, 63, 94, 0.1);
-  border: 1px solid rgba(244, 63, 94, 0.6);
-  color: #f43f5e;
+  background: color-mix(in srgb, var(--rose) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rose) 60%, transparent);
+  color: var(--rose);
 }
 .post-chart {
   position: relative;
@@ -1339,7 +1259,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 }
 .chart-loss {
   fill: none;
-  stroke: #f43f5e;
+  stroke: var(--rose);
   stroke-width: 1.8;
 }
 .chart-reward {
@@ -1363,7 +1283,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
   font-size: 9px;
   margin-top: 4px;
 }
-.leg-loss { color: #f43f5e; }
+.leg-loss { color: var(--rose); }
 .leg-reward { color: var(--teal); }
 
 /* ── Experience ────────────────────────────────────────────── */
@@ -1689,7 +1609,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
   transition: border-color 0.2s;
 }
 .search-wrap:focus-within {
-  border-color: rgba(125, 211, 252, 0.5);
+  border-color: color-mix(in srgb, var(--sky) 55%, transparent);
   color: var(--sky);
 }
 .search-wrap input {
@@ -2331,7 +2251,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 }
 .prose .katex { font-size: 1.04em; }
 .prose .math-error {
-  color: #b91c1c;
+  color: var(--rose);
   font-size: 0.9em;
 }
 
@@ -2529,7 +2449,6 @@ html.is-theming *::after {
     font-size: clamp(1.95rem, 8.7vw, 2.6rem);
     letter-spacing: -0.04em;
   }
-  .intro-wrap { gap: 16px; }
   .lede { line-height: 1.68; margin-bottom: 28px; }
   .cta-row { gap: 8px; margin-bottom: 38px; }
   .btn { padding: 11px 16px; font-size: 14px; }

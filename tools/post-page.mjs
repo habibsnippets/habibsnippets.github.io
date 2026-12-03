@@ -13,7 +13,7 @@ import { createRequire } from "node:module";
 import { escapeHtml as esc } from "./md.mjs";
 
 const require = createRequire(import.meta.url);
-export const CSS_V = "17";
+export const CSS_V = "18";
 export const JS_V = "14";
 export const SITE = "https://habibsnippets.github.io";
 export const KATEX_V = require("katex/package.json").version;
@@ -90,7 +90,7 @@ export function page(post, body, prev, next, opts = {}) {
   const title = `<title>${esc(post.title)} — Habeeb</title>`;
   const description = preview ? "" : `\n<meta name="description" content="${esc(post.description)}">`;
 
-  const themeBlock = `<meta name="theme-color" content="#faf4e6">
+  const themeBlock = `<meta name="theme-color" content="#f4e9d6">
 <meta name="color-scheme" content="light dark">
 <script>
   /* Light is the default; an explicit "dark" choice is what persists. */

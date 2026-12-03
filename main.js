@@ -30,7 +30,7 @@
 
     function apply(name, persist) {
       root.setAttribute("data-theme", name);
-      if (meta) meta.setAttribute("content", name === "light" ? "#faf4e6" : "#08080a");
+      if (meta) meta.setAttribute("content", name === "light" ? "#f4e9d6" : "#0c0b0a");
       if (btn) {
         btn.setAttribute("aria-pressed", name === "light" ? "true" : "false");
         btn.setAttribute("aria-label", name === "light" ? "Switch to dark theme" : "Switch to light theme");
@@ -135,11 +135,11 @@
       ctx.save();
       ctx.translate(x, y);
       var strokeColor = isDetected
-        ? (isDark ? "rgba(125, 211, 252, 0.95)" : "rgba(2, 132, 199, 0.95)")
-        : (isDark ? "rgba(255, 255, 255, 0.35)" : "rgba(30, 41, 59, 0.38)");
+        ? (isDark ? "rgba(255, 148, 88, 0.95)" : "rgba(168, 62, 24, 0.95)")
+        : (isDark ? "rgba(245, 230, 210, 0.32)" : "rgba(60, 38, 24, 0.38)");
       var fillColor = isDetected
-        ? (isDark ? "rgba(125, 211, 252, 0.16)" : "rgba(2, 132, 199, 0.12)")
-        : (isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(30, 41, 59, 0.07)");
+        ? (isDark ? "rgba(255, 148, 88, 0.16)" : "rgba(168, 62, 24, 0.12)")
+        : (isDark ? "rgba(245, 230, 210, 0.06)" : "rgba(60, 38, 24, 0.07)");
       ctx.strokeStyle = strokeColor;
       ctx.fillStyle = fillColor;
       ctx.lineWidth = isDetected ? 1.8 : 1.3;
@@ -170,7 +170,7 @@
       ctx.stroke();
 
       // Eyes
-      var eyeColor = isDetected ? (isDark ? "#7dd3fc" : "#0284c7") : strokeColor;
+      var eyeColor = isDetected ? (isDark ? "#ff9458" : "#a83e18") : strokeColor;
       ctx.fillStyle = eyeColor;
       ctx.beginPath();
       ctx.arc(28, bh - 53, 1.8, 0, Math.PI * 2);
@@ -192,11 +192,11 @@
       ctx.save();
       ctx.translate(x, y);
       var strokeColor = isDetected
-        ? (isDark ? "rgba(94, 234, 212, 0.95)" : "rgba(13, 148, 136, 0.95)")
-        : (isDark ? "rgba(255, 255, 255, 0.35)" : "rgba(30, 41, 59, 0.38)");
+        ? (isDark ? "rgba(146, 196, 160, 0.95)" : "rgba(45, 105, 80, 0.95)")
+        : (isDark ? "rgba(245, 230, 210, 0.32)" : "rgba(60, 38, 24, 0.38)");
       var fillColor = isDetected
-        ? (isDark ? "rgba(94, 234, 212, 0.16)" : "rgba(13, 148, 136, 0.12)")
-        : (isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(30, 41, 59, 0.07)");
+        ? (isDark ? "rgba(146, 196, 160, 0.16)" : "rgba(45, 105, 80, 0.12)")
+        : (isDark ? "rgba(245, 230, 210, 0.06)" : "rgba(60, 38, 24, 0.07)");
       ctx.strokeStyle = strokeColor;
       ctx.fillStyle = fillColor;
       ctx.lineWidth = isDetected ? 1.8 : 1.3;
@@ -224,7 +224,7 @@
       ctx.fill();
       ctx.stroke();
 
-      var eyeColor = isDetected ? (isDark ? "#5eead4" : "#0d9488") : strokeColor;
+      var eyeColor = isDetected ? (isDark ? "#92c4a0" : "#2d6950") : strokeColor;
       ctx.fillStyle = eyeColor;
       ctx.beginPath();
       ctx.arc(bw - 18, 20, 1.8, 0, Math.PI * 2);
@@ -237,11 +237,11 @@
       ctx.save();
       ctx.translate(x, y);
       var strokeColor = isDetected
-        ? (isDark ? "rgba(196, 181, 253, 0.95)" : "rgba(124, 58, 237, 0.95)")
-        : (isDark ? "rgba(255, 255, 255, 0.35)" : "rgba(30, 41, 59, 0.38)");
+        ? (isDark ? "rgba(214, 160, 170, 0.95)" : "rgba(128, 58, 76, 0.95)")
+        : (isDark ? "rgba(245, 230, 210, 0.32)" : "rgba(60, 38, 24, 0.38)");
       var fillColor = isDetected
-        ? (isDark ? "rgba(196, 181, 253, 0.16)" : "rgba(124, 58, 237, 0.10)")
-        : (isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(30, 41, 59, 0.07)");
+        ? (isDark ? "rgba(214, 160, 170, 0.16)" : "rgba(128, 58, 76, 0.10)")
+        : (isDark ? "rgba(245, 230, 210, 0.06)" : "rgba(60, 38, 24, 0.07)");
       ctx.strokeStyle = strokeColor;
       ctx.fillStyle = fillColor;
       ctx.lineWidth = isDetected ? 1.8 : 1.3;
@@ -293,7 +293,7 @@
       ctx.stroke();
 
       if (isDetected) {
-        var jointColor = isDark ? "#c4b5fd" : "#7c3aed";
+        var jointColor = isDark ? "#d6a0aa" : "#803a4c";
         var joints = [
           [cx, headY],
           [cx - shoulderW, neckY + 6], [cx + shoulderW, neckY + 6],
@@ -318,11 +318,11 @@
       ctx.save();
       ctx.translate(x, y);
       var strokeColor = isDetected
-        ? (isDark ? "rgba(56, 189, 248, 0.95)" : "rgba(2, 132, 199, 0.95)")
-        : (isDark ? "rgba(255, 255, 255, 0.35)" : "rgba(30, 41, 59, 0.38)");
+        ? (isDark ? "rgba(232, 190, 120, 0.95)" : "rgba(138, 93, 20, 0.95)")
+        : (isDark ? "rgba(245, 230, 210, 0.32)" : "rgba(60, 38, 24, 0.38)");
       var fillColor = isDetected
-        ? (isDark ? "rgba(56, 189, 248, 0.16)" : "rgba(2, 132, 199, 0.10)")
-        : (isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(30, 41, 59, 0.07)");
+        ? (isDark ? "rgba(232, 190, 120, 0.16)" : "rgba(138, 93, 20, 0.10)")
+        : (isDark ? "rgba(245, 230, 210, 0.06)" : "rgba(60, 38, 24, 0.07)");
       ctx.strokeStyle = strokeColor;
       ctx.fillStyle = fillColor;
       ctx.lineWidth = isDetected ? 1.8 : 1.3;
@@ -352,7 +352,7 @@
       ctx.stroke();
 
       // Wheels
-      ctx.fillStyle = isDark ? "#18181b" : "#475569";
+      ctx.fillStyle = isDark ? "#1a1512" : "#5a4534";
       ctx.beginPath();
       ctx.arc(frontWheelX, wheelY, wheelR, 0, Math.PI * 2);
       ctx.arc(backWheelX, wheelY, wheelR, 0, Math.PI * 2);
@@ -381,11 +381,11 @@
       ctx.stroke();
 
       if (isDetected) {
-        ctx.fillStyle = "#38bdf8";
+        ctx.fillStyle = "#ffd9a8";
         ctx.beginPath();
         ctx.arc(bw - 8, bh - 18, 2.5, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "#f43f5e";
+        ctx.fillStyle = "#e8704f";
         ctx.beginPath();
         ctx.arc(8, bh - 19, 2.5, 0, Math.PI * 2);
         ctx.fill();
@@ -398,11 +398,11 @@
       ctx.save();
       ctx.translate(x, y);
       var strokeColor = isDetected
-        ? (isDark ? "rgba(244, 114, 182, 0.95)" : "rgba(219, 39, 119, 0.95)")
-        : (isDark ? "rgba(255, 255, 255, 0.35)" : "rgba(30, 41, 59, 0.38)");
+        ? (isDark ? "rgba(226, 150, 140, 0.95)" : "rgba(150, 66, 86, 0.95)")
+        : (isDark ? "rgba(245, 230, 210, 0.32)" : "rgba(60, 38, 24, 0.38)");
       var fillColor = isDetected
-        ? (isDark ? "rgba(244, 114, 182, 0.16)" : "rgba(219, 39, 119, 0.10)")
-        : (isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(30, 41, 59, 0.07)");
+        ? (isDark ? "rgba(226, 150, 140, 0.16)" : "rgba(150, 66, 86, 0.10)")
+        : (isDark ? "rgba(245, 230, 210, 0.06)" : "rgba(60, 38, 24, 0.07)");
       ctx.strokeStyle = strokeColor;
       ctx.fillStyle = fillColor;
       ctx.lineWidth = isDetected ? 1.8 : 1.3;
@@ -432,7 +432,7 @@
       ctx.fill();
       ctx.stroke();
 
-      var eyeColor = isDetected ? (isDark ? "#f472b6" : "#db2777") : strokeColor;
+      var eyeColor = isDetected ? (isDark ? "#e2968c" : "#964256") : strokeColor;
       ctx.fillStyle = eyeColor;
       ctx.beginPath();
       ctx.arc(bw - 16, 14, 1.5, 0, Math.PI * 2);
@@ -445,11 +445,11 @@
       ctx.save();
       ctx.translate(x, y);
       var strokeColor = isDetected
-        ? (isDark ? "rgba(252, 211, 77, 0.95)" : "rgba(217, 119, 6, 0.95)")
-        : (isDark ? "rgba(255, 255, 255, 0.35)" : "rgba(30, 41, 59, 0.38)");
+        ? (isDark ? "rgba(214, 150, 90, 0.95)" : "rgba(150, 88, 30, 0.95)")
+        : (isDark ? "rgba(245, 230, 210, 0.32)" : "rgba(60, 38, 24, 0.38)");
       var fillColor = isDetected
-        ? (isDark ? "rgba(252, 211, 77, 0.16)" : "rgba(217, 119, 6, 0.10)")
-        : (isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(30, 41, 59, 0.07)");
+        ? (isDark ? "rgba(214, 150, 90, 0.16)" : "rgba(150, 88, 30, 0.10)")
+        : (isDark ? "rgba(245, 230, 210, 0.06)" : "rgba(60, 38, 24, 0.07)");
       ctx.strokeStyle = strokeColor;
       ctx.fillStyle = fillColor;
       ctx.lineWidth = isDetected ? 1.8 : 1.3;
@@ -474,7 +474,7 @@
       ctx.fill();
       ctx.stroke();
 
-      var eyeColor = isDetected ? (isDark ? "#fcd34d" : "#d97706") : strokeColor;
+      var eyeColor = isDetected ? (isDark ? "#d6965a" : "#96581e") : strokeColor;
       ctx.fillStyle = eyeColor;
       ctx.beginPath();
       ctx.arc(bw - 20, 24, 1.8, 0, Math.PI * 2);
@@ -651,7 +651,7 @@
         var scanOffset = ((t * 0.0016) % 1);
         var scanY = y + bh * scanOffset;
         ctx.save();
-        ctx.strokeStyle = C.isDark ? "rgba(125, 211, 252, 0.4)" : "rgba(2, 132, 199, 0.35)";
+        ctx.strokeStyle = C.isDark ? "rgba(255, 148, 88, 0.4)" : "rgba(168, 62, 24, 0.35)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(x + 2, scanY);
@@ -699,7 +699,7 @@
         var sly = y > 22 ? y - 5 : y + bh + 14;
         ctx.fillStyle = C.labelBg;
         ctx.fillRect(x, sly - 10, stw + 8, 14);
-        ctx.fillStyle = C.isDark ? "rgba(255, 255, 255, 0.5)" : "rgba(30, 41, 59, 0.55)";
+        ctx.fillStyle = C.isDark ? "rgba(245, 230, 210, 0.5)" : "rgba(60, 38, 24, 0.55)";
         ctx.fillText(scanText, x + 4, sly);
       }
     }
@@ -773,7 +773,7 @@
 
         // Scan beam
         var mscan = ((Date.now() * 0.002) % 1);
-        ctx.strokeStyle = C.isDark ? "rgba(196, 181, 253, 0.4)" : "rgba(124, 58, 237, 0.35)";
+        ctx.strokeStyle = C.isDark ? "rgba(214, 160, 170, 0.4)" : "rgba(128, 58, 76, 0.35)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(hx + 2, hy + hh * mscan);
