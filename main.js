@@ -84,66 +84,107 @@
     });
   })();
 
-  /* ── 1b. Ambient music ─────────────────────────────────── */
+  /* ── 1b. Ambient music (5 CC0 space tracks) ────────────── */
   (function music() {
-    var SRC = "/assets/audio/bg-music.mp3";
+    var TRACKS = [
+      { title: "Galactic Temple",    src: "/assets/audio/01-galactic-temple.mp3" },
+      { title: "Observing the Star", src: "/assets/audio/02-observing-the-star.mp3" },
+      { title: "Deep Space Array",   src: "/assets/audio/03-deep-space-array.mp3" },
+      { title: "Exploration Theme",  src: "/assets/audio/04-exploration-theme.mp3" },
+      { title: "Claimed by the Void",src: "/assets/audio/05-claimed-by-the-void.mp3" }
+    ];
     var TARGET_VOL = 0.28;
     var KEY_ON = "music";
+    var KEY_IDX = "musicTrack";
     var KEY_TIME = "musicTime";
 
+    var index = 0;
+    try {
+      var savedIdx = parseInt(localStorage.getItem(KEY_IDX) || "0", 10);
+      if (savedIdx >= 0 && savedIdx < TRACKS.length) index = savedIdx;
+    } catch (e) {}
+
     var audio = null;
+    var loadedIdx = -1;
     var playing = false;
     var fadeTimer = null;
     var lastSaved = 0;
     var awaitingGesture = false;
 
-    function getBtn() { return document.getElementById("musicToggle"); }
+    function getBar()   { return document.getElementById("musicBar"); }
+    function getBtn()   { return document.getElementById("musicToggle"); }
+    function getTitle() { return document.getElementById("musicTitle"); }
 
     function render(isPlaying) {
+      var bar = getBar();
       var btn = getBtn();
-      if (!btn) return;
-      btn.classList.toggle("is-playing", isPlaying);
-      btn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
-      var label = isPlaying ? "Mute background music" : "Play background music";
-      btn.setAttribute("aria-label", label);
-      btn.setAttribute("title", label);
+      var titleEl = getTitle();
+      var track = TRACKS[index];
+      var pos = "(" + (index + 1) + "/" + TRACKS.length + ")";
+
+      if (bar) bar.classList.toggle("is-playing", isPlaying);
+      if (titleEl) titleEl.textContent = track.title;
+      if (btn) {
+        btn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+        var action = isPlaying ? "Pause" : "Play";
+        btn.setAttribute("aria-label", action + " " + track.title);
+        btn.setAttribute("title", action + " — " + track.title + " " + pos);
+      }
     }
 
-    function ensureAudio() {
-      if (audio) return audio;
-      audio = new Audio(SRC);
-      audio.loop = true;
-      audio.preload = "auto";
-      audio.volume = 0;
+    function saveState() {
+      try { localStorage.setItem(KEY_IDX, String(index)); } catch (e) {}
+      if (!audio) return;
+      try { sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0)); } catch (e) {}
+    }
 
-      /* Restore timestamp across page navigations (home <-> writing). */
-      var saved = 0;
-      try { saved = parseFloat(sessionStorage.getItem(KEY_TIME) || "0"); } catch (e) {}
-      if (saved > 0 && isFinite(saved)) {
-        var seek = function () {
-          try {
-            if (audio.duration && saved < audio.duration) audio.currentTime = saved;
-          } catch (e) {}
-        };
-        if (audio.readyState >= 1) seek();
-        else audio.addEventListener("loadedmetadata", seek, { once: true });
+    function ensureAudio(restoreTime) {
+      if (!audio) {
+        audio = new Audio();
+        audio.preload = "auto";
+        audio.volume = 0;
+
+        audio.addEventListener("timeupdate", function () {
+          if (!playing || !audio) return;
+          var now = Date.now();
+          if (now - lastSaved > 1800) {
+            lastSaved = now;
+            try { sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0)); } catch (e) {}
+          }
+        });
+
+        audio.addEventListener("ended", function () {
+          if (!playing) return;
+          stepTrack(1);
+        });
+
+        audio.addEventListener("pause", function () {
+          if (playing && audio && !audio.ended) {
+            playing = false;
+            render(false);
+          }
+        });
       }
 
-      audio.addEventListener("timeupdate", function () {
-        if (!playing || !audio) return;
-        var now = Date.now();
-        if (now - lastSaved > 1800) {
-          lastSaved = now;
-          try { sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0)); } catch (e) {}
-        }
-      });
+      if (loadedIdx !== index) {
+        loadedIdx = index;
+        audio.src = TRACKS[index].src;
+        audio.load();
 
-      audio.addEventListener("pause", function () {
-        if (playing) {
-          playing = false;
-          render(false);
+        if (restoreTime) {
+          var saved = 0;
+          try { saved = parseFloat(sessionStorage.getItem(KEY_TIME) || "0"); } catch (e) {}
+          if (saved > 0 && isFinite(saved)) {
+            var seek = function () {
+              try {
+                if (audio.duration && saved < audio.duration) audio.currentTime = saved;
+              } catch (e) {}
+            };
+            if (audio.readyState >= 1) seek();
+            else audio.addEventListener("loadedmetadata", seek, { once: true });
+          }
         }
-      });
+      }
 
       return audio;
     }
@@ -165,11 +206,6 @@
       }, Math.max(15, Math.round(ms / steps)));
     }
 
-    function saveTime() {
-      if (!audio) return;
-      try { sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0)); } catch (e) {}
-    }
-
     function detachGesture() {
       if (!awaitingGesture) return;
       awaitingGesture = false;
@@ -179,18 +215,19 @@
 
     function onFirstGesture(e) {
       detachGesture();
-      /* If the user clicked the music toggle itself, let the toggle handler decide. */
-      if (e && e.target && e.target.closest && e.target.closest("#musicToggle")) return;
-      var want = false;
-      try { want = localStorage.getItem(KEY_ON) === "on"; } catch (err) {}
-      if (want && !playing) start(false);
+      /* Let clicks on the music bar itself be handled by its own buttons. */
+      if (e && e.target && e.target.closest && e.target.closest("#musicBar")) return;
+      var muted = false;
+      try { muted = localStorage.getItem(KEY_ON) === "off"; } catch (err) {}
+      if (!muted && !playing) start(false, true);
     }
 
-    function start(persist) {
-      var a = ensureAudio();
+    function start(persist, restoreTime) {
+      var a = ensureAudio(restoreTime);
       if (persist) {
         try { localStorage.setItem(KEY_ON, "on"); } catch (e) {}
       }
+      try { localStorage.setItem(KEY_IDX, String(index)); } catch (e) {}
       var p;
       try { p = a.play(); } catch (e) { p = null; }
       if (p && typeof p.then === "function") {
@@ -224,29 +261,48 @@
       playing = false;
       render(false);
       if (!audio) return;
-      saveTime();
+      saveState();
       fadeVolume(0, 220, function () {
         if (!playing && audio) audio.pause();
       });
     }
 
-    /* Persist playback position across page transitions. */
-    window.addEventListener("pagehide", saveTime);
-    window.addEventListener("beforeunload", saveTime);
+    function stepTrack(delta) {
+      index = (index + delta + TRACKS.length) % TRACKS.length;
+      try {
+        localStorage.setItem(KEY_IDX, String(index));
+        sessionStorage.setItem(KEY_TIME, "0");
+      } catch (e) {}
+      loadedIdx = -1;
+      if (audio) {
+        clearInterval(fadeTimer);
+        audio.volume = 0;
+      }
+      start(true, false);
+    }
 
-    /* Delegated click handler matching themeToggle. */
+    /* Persist track & playback position across page transitions. */
+    window.addEventListener("pagehide", saveState);
+    window.addEventListener("beforeunload", saveState);
+
+    /* Delegated click handlers matching themeToggle. */
     document.addEventListener("click", function (e) {
-      var trigger = e.target && e.target.closest ? e.target.closest("#musicToggle") : null;
-      if (!trigger) return;
-      if (playing) stop(true);
-      else start(true);
+      if (!e.target || !e.target.closest) return;
+      if (e.target.closest("#musicToggle")) {
+        if (playing) stop(true);
+        else start(true, true);
+      } else if (e.target.closest("#musicNext")) {
+        stepTrack(1);
+      } else if (e.target.closest("#musicPrev")) {
+        stepTrack(-1);
+      }
     });
 
-    /* Resume automatically if the user had music on before navigating. */
+    /* On by default; an explicit "off" choice is what persists as muted. */
     var stored = null;
     try { stored = localStorage.getItem(KEY_ON); } catch (e) {}
-    if (stored === "on") {
-      start(false);
+    if (stored !== "off") {
+      start(false, true);
     } else {
       render(false);
     }
