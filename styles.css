@@ -2,9 +2,22 @@
    Habeeb — portfolio
    Two themes, one type system. No frameworks.
    Typography: Satoshi (sans) + JetBrains Mono (mono)
+   + Achieve (display, headings only)
    Dark: charcoal hull + ember sun, sage haze.
    Light: desert paper + rust and ochre inks.
    ============================================================ */
+
+/* ── Display face: Achieve ────────────────────────────────────
+   A worm-era NASA-inspired geometric sans, SIL OFL 1.1 (see
+   assets/fonts/OFL.txt). Headings only — body copy, labels and
+   metadata keep Satoshi / JetBrains Mono. */
+@font-face {
+  font-family: "Achieve";
+  src: url("assets/fonts/Achieve-DemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   color-scheme: dark;
@@ -85,6 +98,7 @@
   --syn-deletion: #d97a63;
 
   --font: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --display: "Achieve", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --radius: 16px;
@@ -234,8 +248,9 @@ a { color: inherit; text-decoration: none; }
 button, a, input, [role="button"] { touch-action: manipulation; }
 
 h1, h2, h3, h4 {
+  font-family: var(--display);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   line-height: 1.12;
   margin: 0;
   text-wrap: balance;
@@ -557,7 +572,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 .hero h1 {
   font-size: clamp(2.55rem, 7.1vw, 5.1rem);
   font-weight: 600;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   line-height: 0.99;
   margin: 0 0 26px;
   max-width: 15ch;
@@ -837,7 +852,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 
 .section h2 {
   font-size: clamp(1.7rem, 3.3vw, 2.5rem);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   margin-bottom: 12px;
 }
 
@@ -1894,7 +1909,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 
 .post-head h1 {
   font-size: clamp(1.85rem, 4.6vw, 2.9rem);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   margin-bottom: 16px;
 }
@@ -2447,7 +2462,7 @@ html.is-theming *::after {
   }
   .hero h1 {
     font-size: clamp(1.95rem, 8.7vw, 2.6rem);
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
   }
   .lede { line-height: 1.68; margin-bottom: 28px; }
   .cta-row { gap: 8px; margin-bottom: 38px; }

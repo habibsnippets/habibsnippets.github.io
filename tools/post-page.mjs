@@ -13,7 +13,7 @@ import { createRequire } from "node:module";
 import { escapeHtml as esc } from "./md.mjs";
 
 const require = createRequire(import.meta.url);
-export const CSS_V = "18";
+export const CSS_V = "19";
 export const JS_V = "14";
 export const SITE = "https://habibsnippets.github.io";
 export const KATEX_V = require("katex/package.json").version;
@@ -156,6 +156,7 @@ ${seo}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/Achieve-DemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=${CSS_V}">${mathCss}
 ${jsonld}
 </head>
