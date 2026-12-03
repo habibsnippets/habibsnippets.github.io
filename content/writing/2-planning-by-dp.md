@@ -1,5 +1,5 @@
 ---
-title: 2. Planning by DP
+title: 2. The DP in MDP
 date: 2026-12-01
 description: "DP in MDPs: From Zero to Policy Iteration"
 ---
