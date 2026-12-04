@@ -230,20 +230,33 @@
       }, Math.max(15, Math.round(ms / steps)));
     }
 
+    var GESTURE_EVENTS = ["pointerdown", "click", "touchend", "keydown"];
+
+    function attachGesture() {
+      if (awaitingGesture) return;
+      awaitingGesture = true;
+      for (var i = 0; i < GESTURE_EVENTS.length; i++) {
+        document.addEventListener(GESTURE_EVENTS[i], onFirstGesture, true);
+      }
+    }
+
     function detachGesture() {
       if (!awaitingGesture) return;
       awaitingGesture = false;
-      document.removeEventListener("pointerdown", onFirstGesture, true);
-      document.removeEventListener("keydown", onFirstGesture, true);
+      for (var i = 0; i < GESTURE_EVENTS.length; i++) {
+        document.removeEventListener(GESTURE_EVENTS[i], onFirstGesture, true);
+      }
     }
 
+    var starting = false;
+
     function onFirstGesture(e) {
-      detachGesture();
       /* Let clicks on the music bar itself be handled by its own buttons. */
       if (e && e.target && e.target.closest && e.target.closest("#musicBar")) return;
       var muted = false;
       try { muted = localStorage.getItem(KEY_ON) === "off"; } catch (err) {}
-      if (!muted && !playing) start(false, true);
+      if (muted) { detachGesture(); return; }
+      if (!playing && !starting) start(false, true);
     }
 
     function start(persist, restoreTime) {
@@ -252,25 +265,26 @@
         try { localStorage.setItem(KEY_ON, "on"); } catch (e) {}
       }
       try { localStorage.setItem(KEY_IDX, String(index)); } catch (e) {}
+      starting = true;
       var p;
       try { p = a.play(); } catch (e) { p = null; }
       if (p && typeof p.then === "function") {
         p.then(function () {
+          starting = false;
           detachGesture();
           playing = true;
           render(true);
           fadeVolume(TARGET_VOL, 450);
         }).catch(function () {
           /* Autoplay blocked on fresh navigation; resume on first interaction. */
+          starting = false;
           playing = false;
           render(false);
-          if (!awaitingGesture) {
-            awaitingGesture = true;
-            document.addEventListener("pointerdown", onFirstGesture, true);
-            document.addEventListener("keydown", onFirstGesture, true);
-          }
+          attachGesture();
         });
       } else {
+        starting = false;
+        detachGesture();
         playing = true;
         render(true);
         fadeVolume(TARGET_VOL, 450);
@@ -312,7 +326,7 @@
     /* Delegated click handlers matching themeToggle. */
     document.addEventListener("click", function (e) {
       if (!e.target || !e.target.closest) return;
-      if (e.target.closest("#musicToggle")) {
+      if (e.target.closest("#musicToggle") || e.target.closest("#musicTrack")) {
         if (playing) stop(true);
         else start(true, true);
       } else if (e.target.closest("#musicNext")) {
@@ -329,12 +343,11 @@
     /* The opener starts on load; an explicit "off" choice is what persists as muted. */
     (function boot() {
       if (index >= TRACKS.length) index = 0;
+      render(false);
       var stored = null;
       try { stored = localStorage.getItem(KEY_ON); } catch (e) {}
       if (stored !== "off") {
         start(false, true);
-      } else {
-        render(false);
       }
     })();
   })();
