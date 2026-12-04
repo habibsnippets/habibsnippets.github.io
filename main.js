@@ -84,28 +84,33 @@
     });
   })();
 
-  /* ── 1b. Ambient music (Halo opener + 5 CC0 space tracks) ── */
+  /* ── 1b. Background music (Halo theme opener + 5 tracks) ── */
   (function music() {
-    /* Default opener: "HALO" by JOURNAL — CC BY, downloads enabled by the artist.
-       Source: https://soundcloud.com/thajournalist/halo
-       Used on YouTube here: https://www.youtube.com/watch?v=hcLHPFJ3b2I
-       Save the artist's own download as assets/audio/00-halo-journal.mp3 to enable it.
-       Until that file is in the repo it is skipped and the space playlist plays. */
+    /* Track 1 is the default opener. Titles are the song names shown in the bar. */
     var TRACKS = [
-      { title: "Halo — JOURNAL",     src: "/assets/audio/00-halo-journal.mp3", optional: true },
-      { title: "Galactic Temple",    src: "/assets/audio/01-galactic-temple.mp3" },
-      { title: "Observing the Star", src: "/assets/audio/02-observing-the-star.mp3" },
-      { title: "Deep Space Array",   src: "/assets/audio/03-deep-space-array.mp3" },
-      { title: "Exploration Theme",  src: "/assets/audio/04-exploration-theme.mp3" },
-      { title: "Claimed by the Void",src: "/assets/audio/05-claimed-by-the-void.mp3" }
+      { title: "Halo Theme",    src: "/assets/audio/00-halo-theme.mp3" },
+      { title: "Coma",          src: "/assets/audio/01-coma.mp3" },
+      { title: "Light's Theme", src: "/assets/audio/02-lights-theme.mp3" },
+      { title: "L's Theme",     src: "/assets/audio/03-ls-theme.mp3" },
+      { title: "Aruarian Dance",src: "/assets/audio/04-aruarian-dance.mp3" },
+      { title: "Unravel",       src: "/assets/audio/05-unravel-piano.mp3" }
     ];
     var TARGET_VOL = 0.28;
     var KEY_ON = "music";
     var KEY_IDX = "musicTrack";
     var KEY_TIME = "musicTime";
+    var KEY_LOOP = "musicLoop";
+    /* Bumped when the playlist changed, so returning visitors also open on Halo. */
+    var KEY_VER = "musicPlaylist";
+    var VER = "2";
 
     var index = 0;
     try {
+      if (localStorage.getItem(KEY_VER) !== VER) {
+        localStorage.setItem(KEY_VER, VER);
+        localStorage.setItem(KEY_IDX, "0");
+        sessionStorage.setItem(KEY_TIME, "0");
+      }
       var savedIdx = parseInt(localStorage.getItem(KEY_IDX) || "0", 10);
       if (savedIdx >= 0 && savedIdx < TRACKS.length) index = savedIdx;
     } catch (e) {}
@@ -116,6 +121,8 @@
     var fadeTimer = null;
     var lastSaved = 0;
     var awaitingGesture = false;
+    var loop = true;
+    try { loop = localStorage.getItem(KEY_LOOP) !== "off"; } catch (e) {}
 
     function getBar()   { return document.getElementById("musicBar"); }
     function getBtn()   { return document.getElementById("musicToggle"); }
@@ -135,6 +142,14 @@
         var action = isPlaying ? "Pause" : "Play";
         btn.setAttribute("aria-label", action + " " + track.title);
         btn.setAttribute("title", action + " — " + track.title + " " + pos);
+      }
+
+      var loopBtn = document.getElementById("musicLoop");
+      if (loopBtn) {
+        var loopLabel = "Loop playlist: " + (loop ? "on" : "off");
+        loopBtn.setAttribute("aria-pressed", loop ? "true" : "false");
+        loopBtn.setAttribute("aria-label", loopLabel);
+        loopBtn.setAttribute("title", loopLabel);
       }
     }
 
@@ -161,7 +176,10 @@
 
         audio.addEventListener("ended", function () {
           if (!playing) return;
-          stepTrack(1);
+          if (loop) { stepTrack(1); return; }
+          /* Loop off: finish the last track and wait there instead of wrapping. */
+          playing = false;
+          render(false);
         });
 
         audio.addEventListener("pause", function () {
@@ -301,31 +319,24 @@
         stepTrack(1);
       } else if (e.target.closest("#musicPrev")) {
         stepTrack(-1);
+      } else if (e.target.closest("#musicLoop")) {
+        loop = !loop;
+        try { localStorage.setItem(KEY_LOOP, loop ? "on" : "off"); } catch (err) {}
+        render(playing);
       }
     });
 
-    /* If an optional opener file is not in the repo, drop it before anything loads. */
-    function boot() {
+    /* The opener starts on load; an explicit "off" choice is what persists as muted. */
+    (function boot() {
       if (index >= TRACKS.length) index = 0;
       var stored = null;
       try { stored = localStorage.getItem(KEY_ON); } catch (e) {}
-      /* On by default; an explicit "off" choice is what persists as muted. */
       if (stored !== "off") {
         start(false, true);
       } else {
         render(false);
       }
-    }
-
-    var opener = TRACKS[0];
-    if (opener && opener.optional && window.fetch) {
-      fetch(opener.src, { method: "HEAD" })
-        .then(function (res) { if (!res.ok) TRACKS.shift(); })
-        .catch(function () {})
-        .then(boot);
-    } else {
-      boot();
-    }
+    })();
   })();
 
   /* ── 2. Hero canvas ─────────────────────────────────────── */

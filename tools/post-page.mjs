@@ -41,16 +41,19 @@ const NAV = `<header class="nav" id="nav">
         <button class="music-btn" id="musicPrev" type="button" aria-label="Previous track" title="Previous track">
           <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 3.5v9M12.5 3.8 6.2 8l6.3 4.2V3.8Z" fill="currentColor" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/></svg>
         </button>
-        <button class="music-btn music-play" id="musicToggle" type="button" aria-label="Play background music" aria-pressed="false" title="Galactic Temple (1/5)">
+        <button class="music-btn music-play" id="musicToggle" type="button" aria-label="Play background music" aria-pressed="false" title="Halo Theme (1/6)">
           <svg class="icon-play" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4.5 3.2 12.5 8l-8 4.8V3.2Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
           <svg class="icon-pause" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="0.9" fill="currentColor"/><rect x="9.5" y="3" width="3" height="10" rx="0.9" fill="currentColor"/></svg>
         </button>
         <button class="music-btn" id="musicNext" type="button" aria-label="Next track" title="Next track">
           <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M12.5 3.5v9M3.5 3.8 9.8 8l-6.3 4.2V3.8Z" fill="currentColor" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/></svg>
         </button>
+        <button class="music-btn music-loop" id="musicLoop" type="button" aria-label="Loop playlist: on" aria-pressed="true" title="Loop playlist: on">
+          <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><polyline points="17 1 21 5 17 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 11V9a4 4 0 0 1 4-4h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="7 23 3 19 7 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
         <span class="music-track" id="musicTrack">
           <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span class="music-title" id="musicTitle">Galactic Temple</span>
+          <span class="music-title" id="musicTitle">Halo Theme</span>
         </span>
       </div>
 

@@ -473,6 +473,9 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 .music-bar.is-playing .music-play .icon-play { opacity: 0; transform: scale(0.7); }
 .music-bar.is-playing .music-play .icon-pause { opacity: 1; transform: none; }
 
+.music-loop { color: var(--fg-faint); }
+.music-loop[aria-pressed="true"] { color: var(--sky); }
+
 .music-track {
   display: inline-flex;
   align-items: center;
