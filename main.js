@@ -84,12 +84,15 @@
     });
   })();
 
-  /* ── 1b. Ambient music (opening theme + 5 CC0 space tracks) ── */
+  /* ── 1b. Ambient music (Halo opener + 5 CC0 space tracks) ── */
   (function music() {
-    /* Track 1 is the default opener: "The Last Stand" by vitalezzz,
-       CC0 1.0 (public domain) — https://opengameart.org/content/the-last-stand */
+    /* Default opener: "HALO" by JOURNAL — CC BY, downloads enabled by the artist.
+       Source: https://soundcloud.com/thajournalist/halo
+       Used on YouTube here: https://www.youtube.com/watch?v=hcLHPFJ3b2I
+       Save the artist's own download as assets/audio/00-halo-journal.mp3 to enable it.
+       Until that file is in the repo it is skipped and the space playlist plays. */
     var TRACKS = [
-      { title: "The Last Stand",     src: "/assets/audio/00-the-last-stand.mp3" },
+      { title: "Halo — JOURNAL",     src: "/assets/audio/00-halo-journal.mp3", optional: true },
       { title: "Galactic Temple",    src: "/assets/audio/01-galactic-temple.mp3" },
       { title: "Observing the Star", src: "/assets/audio/02-observing-the-star.mp3" },
       { title: "Deep Space Array",   src: "/assets/audio/03-deep-space-array.mp3" },
@@ -301,13 +304,27 @@
       }
     });
 
-    /* On by default; an explicit "off" choice is what persists as muted. */
-    var stored = null;
-    try { stored = localStorage.getItem(KEY_ON); } catch (e) {}
-    if (stored !== "off") {
-      start(false, true);
+    /* If an optional opener file is not in the repo, drop it before anything loads. */
+    function boot() {
+      if (index >= TRACKS.length) index = 0;
+      var stored = null;
+      try { stored = localStorage.getItem(KEY_ON); } catch (e) {}
+      /* On by default; an explicit "off" choice is what persists as muted. */
+      if (stored !== "off") {
+        start(false, true);
+      } else {
+        render(false);
+      }
+    }
+
+    var opener = TRACKS[0];
+    if (opener && opener.optional && window.fetch) {
+      fetch(opener.src, { method: "HEAD" })
+        .then(function (res) { if (!res.ok) TRACKS.shift(); })
+        .catch(function () {})
+        .then(boot);
     } else {
-      render(false);
+      boot();
     }
   })();
 
