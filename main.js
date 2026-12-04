@@ -84,9 +84,12 @@
     });
   })();
 
-  /* ── 1b. Ambient music (5 CC0 space tracks) ────────────── */
+  /* ── 1b. Ambient music (opening theme + 5 CC0 space tracks) ── */
   (function music() {
+    /* Track 1 is the default opener: "The Last Stand" by vitalezzz,
+       CC0 1.0 (public domain) — https://opengameart.org/content/the-last-stand */
     var TRACKS = [
+      { title: "The Last Stand",     src: "/assets/audio/00-the-last-stand.mp3" },
       { title: "Galactic Temple",    src: "/assets/audio/01-galactic-temple.mp3" },
       { title: "Observing the Star", src: "/assets/audio/02-observing-the-star.mp3" },
       { title: "Deep Space Array",   src: "/assets/audio/03-deep-space-array.mp3" },
